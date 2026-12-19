@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lucide Icons / webcam">
+<path id="Vector" d="M28 42C38.3093 42 46.6667 33.6427 46.6667 23.3333C46.6667 13.024 38.3093 4.66667 28 4.66667C17.6907 4.66667 9.33333 13.024 9.33333 23.3333C9.33333 33.6427 17.6907 42 28 42ZM28 42V51.3333M16.3333 51.3333H39.6667M35 23.3333C35 27.1993 31.866 30.3333 28 30.3333C24.134 30.3333 21 27.1993 21 23.3333C21 19.4673 24.134 16.3333 28 16.3333C31.866 16.3333 35 19.4673 35 23.3333Z" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_39)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_39" x1="28" y1="4.66667" x2="28" y2="51.3333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FB923C"/>
+<stop offset="1" stop-color="#EA580C"/>
+</linearGradient>
+</defs>
+</svg>
