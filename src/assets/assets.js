@@ -1,5 +1,4 @@
 import logo_tensor from '@/src/assets/logo/logo_tensor.webp';
-import building from '@/src/assets/others/building.webp';
 import contact from '@/src/assets/others/contact.webp';
 import certificate from '@/src/assets/others/tensor_certification.webp';
 import product_1 from '@/src/assets/products/product_1.webp';
@@ -19,7 +18,6 @@ import product_13 from '@/src/assets/products/product_13.webp';
 const assets = {
   logo_tensor,
   contact,
-  building,
   certificate,
     product_1,
     product_2,

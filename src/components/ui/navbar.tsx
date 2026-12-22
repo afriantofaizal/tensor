@@ -20,6 +20,7 @@ import {
 } from "@/src/components/ui/navigation-menu"
 import { ThemeToggle } from "@/src/components/ui/theme-toggle"
 import { products } from "@/src/lib/data/products"
+import { solutions } from "@/src/lib/data/solutions"
 import { cn } from "@/src/lib/utils"
 
 // Simple logo component for the navbar
@@ -66,7 +67,9 @@ const HamburgerIcon = ({ className, ...props }: React.SVGAttributes<SVGElement>)
   </svg>
 )
 
-// Desktop "Products" dropdown panel: one column per product group plus a featured card
+const productCount = products.reduce((sum, group) => sum + group.items.length, 0)
+
+// Desktop "Products" dropdown panel: one column per product group plus a card linking to Solutions
 const ProductsPanel = () => (
   <div className="grid w-[min(72rem,calc(100vw-4rem))] grid-cols-[2fr_2fr_1fr] gap-4 p-4">
     {products.map(({ group, icon: Icon, items }) => (
@@ -87,15 +90,22 @@ const ProductsPanel = () => (
       </div>
     ))}
 
-    <div className="rounded-lg border bg-muted p-4">
+    {/* Points to the full catalogue grouped by solution area */}
+    <div className="flex flex-col rounded-lg border bg-muted p-4">
       <Image
-        src={assets.building}
-        alt="Building Safety and Security Management System"
+        src={assets.product_6}
+        alt=""
+        sizes="16rem"
         className="mb-4 h-32 w-full rounded-sm object-cover"
       />
-      <h4 className="mb-4 leading-tight font-bold">Building Safety and Security Management System</h4>
-      <Button asChild className="w-full">
-        <Link href="/contact">Contact us</Link>
+      <h4 className="font-semibold leading-tight">Browse by solution area</h4>
+      <p className="mt-1 mb-4 text-sm text-muted-foreground">
+        {solutions.length} areas and {productCount} systems, from biometric recognition to EO/IR observation.
+      </p>
+      <Button asChild className="mt-auto w-full">
+        <NavigationMenuLink asChild>
+          <Link href="/solutions">View solutions</Link>
+        </NavigationMenuLink>
       </Button>
     </div>
   </div>
