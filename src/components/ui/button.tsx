@@ -5,15 +5,15 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/src/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-bold transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
-        default: "bg-linear-to-b from-orange-500 from-20% to-orange-400 to-80% border cursor-pointer hover:scale-[1.02]",
+        default: "bg-linear-to-b from-brand from-20% to-[color-mix(in_oklab,var(--color-brand),white_18%)] to-80% text-brand-foreground border border-brand cursor-pointer hover:scale-[1.02]",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60 hover:scale-[1.02]",
         outline:
-          "border border-orange-500/20 hover:border-orange-500/40 bg-accent/10 hover:bg-accent hover:text-accent-foreground dark:border-orange-500/20 dark:hover:border-orange-500/40 dark:bg-input/10 dark:hover:bg-input/50 hover:scale-[1.02]",
+          "border border-brand/20 hover:border-brand/40 bg-accent/10 hover:bg-accent hover:text-accent-foreground dark:border-brand/20 dark:hover:border-brand/40 dark:bg-input/10 dark:hover:bg-input/50 hover:scale-[1.02]",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:scale-[1.02]",
         ghost:

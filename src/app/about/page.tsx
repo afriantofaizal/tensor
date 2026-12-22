@@ -11,19 +11,19 @@ import CoreValuesSection from "@/src/sections/about/core-values-section"
 export const metadata: Metadata = {
   title: "About us | Tensor Security Asia Pacific",
   description:
-    "We elevate our end user to achieve their targets and assist in creating a higher standard of service.",
+    "Tensor Security Asia Pacific supplies, installs and supports biometric, intelligence, surveillance and EO/IR security systems, with ISO 9001, ISO 45001 and ISO 14001 certification.",
 }
 
 export default function AboutPage() {
   return (
     <div className="overflow-x-clip">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <AboutHeroSection />
         <AboutIntroSection />
+        <CertificationsSection variant="detailed" className="pt-20 lg:pt-30" />
         <CoreValuesSection />
         <AboutCtaSection />
-        <CertificationsSection />
       </main>
       <Footer />
     </div>

@@ -432,3 +432,9 @@ export const getRelatedProducts = (product: ProductDetail) =>
   productDetails.filter(
     (p) => p.solution === product.solution && p.slug !== product.slug,
   );
+
+/** First sentence of a product description, for short summaries in lists and metadata */
+export const summarize = (product: ProductDetail) => {
+  const [first] = product.description.split(/(?<=\.)\s/);
+  return first;
+};

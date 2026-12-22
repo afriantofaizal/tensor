@@ -19,7 +19,7 @@ export default function RelatedProductsSection({ product }: { product: ProductDe
             <li key={item.slug}>
               <Link
                 href={`/products/${item.slug}`}
-                className="group relative isolate block aspect-370/270 overflow-hidden rounded-lg border text-white focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"
+                className="group relative isolate block aspect-370/270 overflow-hidden rounded-lg border text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 <Image
                   src={item.image}

@@ -4,6 +4,7 @@ import * as React from "react"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 import assets from "@/src/assets/assets"
 import { Button } from "@/src/components/ui/button"
@@ -26,8 +27,9 @@ const Logo = () => {
   return (
     <Image
       src={assets.logo_tensor}
-      alt="tensor logo"
+      alt="Tensor Security Asia Pacific"
       height={24}
+      loading="eager"
     />
   )
 }
@@ -76,7 +78,7 @@ const ProductsPanel = () => (
         <ul className="space-y-3">
           {items.map(({ title, href }) => (
             <li key={href}>
-              <NavigationMenuLink asChild className="p-0 text-muted-foreground duration-150 hover:text-orange-400">
+              <NavigationMenuLink asChild className="p-0 text-muted-foreground duration-150 hover:text-foreground">
                 <Link href={href}>{title}</Link>
               </NavigationMenuLink>
             </li>
@@ -112,11 +114,11 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
   navigationLinks?: NavbarNavLink[]
 }
 
-// Default navigation links
+// Default navigation links. Home is reached through the logo.
 const defaultNavigationLinks: NavbarNavLink[] = [
-  { href: '/', label: 'Home' },
-  { href: "/about", label: 'About Us' },
-  { href: '/contact', label: 'Contact' },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
 ]
 
 export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
@@ -130,23 +132,52 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
     },
     ref,
   ) => {
-    const [scrolled, setScrolled] = useState(false)
+    const pathname = usePathname()
+    // "top": the header sits at the top of the page and scrolls away with it.
+    // "float": once the page has scrolled past it, a floating bar slides in whenever the user scrolls up.
+    const [mode, setMode] = useState<"top" | "float">("top")
+    const [shown, setShown] = useState(false)
+    // Enables the slide transition one frame after entering "float", so the switch itself never animates
+    const [animate, setAnimate] = useState(false)
 
-    // Transparent at the top, filled once the user scrolls into the content
     useEffect(() => {
-      const handleScroll = () => setScrolled(window.scrollY > 16)
+      let lastY = window.scrollY
+      const handleScroll = () => {
+        const y = window.scrollY
+        const delta = y - lastY
+        lastY = y
+        if (y <= 0) {
+          setMode("top")
+          setAnimate(false)
+          return
+        }
+        if (y > 120) setMode("float")
+        if (delta < -4) setShown(true)
+        else if (delta > 4) setShown(false)
+      }
       handleScroll()
       window.addEventListener("scroll", handleScroll, { passive: true })
       return () => window.removeEventListener("scroll", handleScroll)
     }, [])
 
-    // Products sits right after the first link (Home)
+    useEffect(() => {
+      if (mode !== "float") return
+      const frame = requestAnimationFrame(() => setAnimate(true))
+      return () => cancelAnimationFrame(frame)
+    }, [mode])
+
+    const floating = mode === "float"
+    const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
+    // Products sits right after Solutions
     const [leadingLinks, trailingLinks] = [navigationLinks.slice(0, 1), navigationLinks.slice(1)]
 
     const renderDesktopLink = ({ href, label }: NavbarNavLink) => (
       <NavigationMenuItem key={href}>
         <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-          <Link href={href}>{label}</Link>
+          <Link href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+            {label}
+          </Link>
         </NavigationMenuLink>
       </NavigationMenuItem>
     )
@@ -155,23 +186,23 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
       <header
         ref={ref}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 w-full border-b px-6 transition-colors duration-300 md:px-8 lg:px-12 xl:px-24 [&_*]:no-underline",
-          scrolled ? "border-border/50" : "border-transparent",
+          "inset-x-0 top-0 z-50 w-full [&_*]:no-underline",
+          floating ? "fixed px-3 pt-3" : "absolute",
+          floating && !shown && "-translate-y-[calc(100%+1rem)]",
+          animate && "transition-transform duration-300 ease-out motion-reduce:transition-none",
           className,
         )}
         {...props}
       >
-        {/* Solid background fades in on scroll */}
         <div
-          aria-hidden
           className={cn(
-            "pointer-events-none absolute inset-0 -z-10 bg-background transition-opacity duration-300 ease-out",
-            scrolled ? "opacity-100" : "opacity-0",
+            "mx-auto flex items-center justify-between gap-4",
+            floating
+              ? "h-14 max-w-6xl rounded-full border bg-background pr-2 pl-5 shadow-lg shadow-black/5 md:pl-6 dark:shadow-black/40"
+              : "h-16 max-w-screen-2xl px-6 md:px-8 lg:px-12 xl:px-24",
           )}
-        />
-
-        <div className="container mx-auto flex h-16 max-w-screen-2xl items-center justify-between gap-4">
-          <Link href={logoHref} aria-label="Home" className="text-2xl">
+        >
+          <Link href={logoHref} aria-label="Tensor Security Asia Pacific home" className="text-2xl">
             {logo}
           </Link>
 
@@ -182,7 +213,9 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
               <NavigationMenuList className="gap-1">
                 {leadingLinks.map(renderDesktopLink)}
                 <NavigationMenuItem value="products">
-                  <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+                  <NavigationMenuTrigger data-current={pathname.startsWith("/products/") || undefined}>
+                    Products
+                  </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ProductsPanel />
                   </NavigationMenuContent>

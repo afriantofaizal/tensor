@@ -13,13 +13,13 @@ export default function HomePage() {
   return (
     <div className="overflow-x-clip">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <HeroSection />
         <AboutSection />
         <SolutionSection />
         <ProductsBySolutionSection />
         <ProcessSection />
-        <CertificationsSection withIntro className="pt-20 lg:pt-30" />
+        <CertificationsSection variant="intro" className="py-20 lg:py-30" />
         <FaqSection />
         <CtaSection />
       </main>

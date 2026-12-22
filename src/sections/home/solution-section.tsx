@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-import { GradientHeading } from "@/src/components/ui/section-heading"
+import { SectionHeading } from "@/src/components/ui/section-heading"
 import { solutions, type Solution } from "@/src/lib/data/solutions"
 import { cn } from "@/src/lib/utils"
 
@@ -24,7 +24,7 @@ function IconCluster({ icons, scanLine }: { icons: Solution["icons"]; scanLine?:
       <div className={cn("absolute left-0 size-25", largeTop)}>
         <Image src={large} alt="" className="size-full" />
         {scanLine && (
-          <div className="absolute top-[47.5px] left-0 h-1.25 w-25 rounded-full bg-linear-to-r from-orange-400 to-orange-600" />
+          <div className="absolute top-[47.5px] left-0 h-1.25 w-25 rounded-full bg-brand" />
         )}
       </div>
       <div className="absolute top-0 left-32.5 flex size-16.5 items-center justify-center">
@@ -71,10 +71,10 @@ export default function SolutionSection() {
             cornerClasses[0],
           )}
         >
-          <GradientHeading className="text-4xl leading-tight md:text-5xl text-balance">
+          <SectionHeading className="text-4xl leading-[1.1] md:text-5xl">
             We will provide all solutions for your needs
-          </GradientHeading>
-          <p className="text-sm leading-6 text-muted-foreground">
+          </SectionHeading>
+          <p className="max-w-prose text-sm leading-6 text-muted-foreground">
             End-to-end security solutions that ensure system integrity, protect sensitive data, and provide
             peace of mind for your organization. We provide e-procurement, telecommunications equipment and
             devices, computer consulting, goods and services procurement, and management consulting.

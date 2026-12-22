@@ -1,4 +1,5 @@
 export const contactDetails = {
+  // TODO: temporary address and phone. Replace with the Singapore office details (and update mapQuery) when the client provides them.
   address: [
     "Ruko Alicante Blok A No. 29, Paramount Gading Serpong",
     "Jl. Jenderal Gatot Subroto, Kel. Medang",

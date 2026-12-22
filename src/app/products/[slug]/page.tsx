@@ -35,7 +35,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className="overflow-x-clip">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <ProductHeroSection product={product} />
         <ProductMediaSection product={product} />
         <ProductFeaturesSection product={product} />

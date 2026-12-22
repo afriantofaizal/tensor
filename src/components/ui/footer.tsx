@@ -43,7 +43,7 @@ export function Footer() {
               <div className="grid gap-8 sm:grid-cols-2 sm:gap-10">
                 {products.map(({ group, items }) => (
                   <div key={group} className="flex flex-col gap-3">
-                    <h3 className="bg-linear-to-b from-orange-400 to-orange-600 bg-clip-text text-xs leading-5 font-semibold text-transparent">
+                    <h3 className="text-xs leading-5 font-semibold text-brand-text">
                       {group}
                     </h3>
                     <ul className="flex flex-col gap-2">
@@ -51,7 +51,7 @@ export function Footer() {
                         <li key={href}>
                           <Link
                             href={href}
-                            className="block py-1 text-sm leading-5 text-muted-foreground transition-colors duration-150 hover:text-orange-500 focus-visible:text-orange-500 focus-visible:outline-none"
+                            className="block py-1 text-sm leading-5 text-muted-foreground transition-colors duration-150 hover:text-brand-text focus-visible:text-brand-text"
                           >
                             {title}
                           </Link>

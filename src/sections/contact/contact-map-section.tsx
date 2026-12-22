@@ -14,7 +14,7 @@ export default function ContactMapSection() {
             href={`https://www.google.com/maps/dir/?api=1&destination=${query}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-b border-orange-500 pb-1 text-sm font-semibold transition-colors hover:text-orange-500"
+            className="border-b border-brand pb-1 text-sm font-semibold transition-colors hover:text-brand-text"
           >
             Get directions
           </a>

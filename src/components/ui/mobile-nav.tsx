@@ -31,7 +31,7 @@ export interface MobileNavLink {
 
 interface MobileNavProps {
   logo: React.ReactNode
-  /** Links rendered before the Products group */
+  /** Links rendered before the Products group (Home is the logo) */
   leadingLinks: MobileNavLink[]
   /** Links rendered after the Products group */
   trailingLinks: MobileNavLink[]
@@ -39,19 +39,19 @@ interface MobileNavProps {
 }
 
 const linkClass =
-  "flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+  "flex items-center justify-between rounded-lg px-3 py-3 text-base font-normal transition-colors hover:bg-accent focus-visible:bg-accent"
 
 export function MobileNav({ logo, leadingLinks, trailingLinks, trigger }: MobileNavProps) {
   const pathname = usePathname()
 
-  const isActive = (href: string) => pathname === href
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   const renderLink = ({ href, label }: MobileNavLink) => (
     <DrawerClose asChild key={href}>
       <Link
         href={href}
         aria-current={isActive(href) ? "page" : undefined}
-        className={cn(linkClass, isActive(href) && "text-primary")}
+        className={cn(linkClass, isActive(href) && "font-medium underline decoration-brand decoration-1 underline-offset-8")}
       >
         {label}
       </Link>
@@ -65,7 +65,14 @@ export function MobileNav({ logo, leadingLinks, trailingLinks, trigger }: Mobile
       <DrawerContent className="h-dvh data-[vaul-drawer-direction=bottom]:max-h-dvh data-[vaul-drawer-direction=bottom]:rounded-t-none">
         <DrawerHeader className="flex-row items-center justify-between border-b px-6 py-3">
           <DrawerTitle asChild>
-            <div className="text-2xl">{logo}</div>
+            <div className="text-2xl">
+              {/* The logo is the way home, now that Home isn't a menu item */}
+              <DrawerClose asChild>
+                <Link href="/" aria-label="Tensor Security Asia Pacific home">
+                  {logo}
+                </Link>
+              </DrawerClose>
+            </div>
           </DrawerTitle>
           <DrawerDescription className="sr-only">Site navigation</DrawerDescription>
           <DrawerClose asChild>
@@ -100,8 +107,8 @@ export function MobileNav({ logo, leadingLinks, trailingLinks, trigger }: Mobile
                               href={item.href}
                               aria-current={isActive(item.href) ? "page" : undefined}
                               className={cn(
-                                "group -ml-px flex items-center justify-between gap-3 border-l border-transparent py-2 pl-4 pr-2 text-sm text-muted-foreground transition-colors hover:border-orange-400 hover:text-foreground",
-                                isActive(item.href) && "border-orange-400 text-foreground",
+                                "group -ml-px flex items-center justify-between gap-3 border-l border-transparent py-2 pl-4 pr-2 text-sm text-muted-foreground transition-colors hover:border-brand hover:text-foreground",
+                                isActive(item.href) && "border-brand text-foreground",
                               )}
                             >
                               <span>{item.title}</span>

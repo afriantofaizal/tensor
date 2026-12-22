@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/src/components/ui/accordion"
-import { GradientHeading } from "@/src/components/ui/section-heading"
+import { SectionHeading } from "@/src/components/ui/section-heading"
 
 // TODO: confirm answers (especially installation, maintenance and lead times) with the client before launch
 const faqs = [
@@ -42,9 +42,9 @@ export default function FaqSection() {
     <section aria-labelledby="faq-heading" className="px-6 py-20 md:px-8 lg:px-12 lg:py-30 xl:px-24">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
         <div className="flex flex-col gap-5 lg:col-span-4">
-          <GradientHeading id="faq-heading" className="text-4xl leading-[1.2] tracking-[-1.25px] md:text-5xl">
+          <SectionHeading id="faq-heading" className="text-4xl leading-[1.1] md:text-5xl">
             Common questions
-          </GradientHeading>
+          </SectionHeading>
           <p className="text-base leading-7 text-muted-foreground">
             Can&apos;t find what you need?{" "}
             <Link href="/contact" className="font-semibold text-foreground underline-offset-4 hover:underline">
@@ -57,7 +57,7 @@ export default function FaqSection() {
         <Accordion type="single" collapsible defaultValue="item-0" className="lg:col-span-8">
           {faqs.map(({ question, answer }, index) => (
             <AccordionItem key={question} value={`item-${index}`}>
-              <AccordionTrigger className="cursor-pointer py-6 text-lg font-semibold hover:no-underline hover:text-orange-500 data-[state=open]:text-orange-500">
+              <AccordionTrigger className="cursor-pointer py-6 text-lg font-semibold hover:no-underline hover:text-brand-text data-[state=open]:text-brand-text">
                 {question}
               </AccordionTrigger>
               <AccordionContent>

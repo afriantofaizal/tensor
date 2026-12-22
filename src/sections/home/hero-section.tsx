@@ -49,7 +49,7 @@ export default function HeroSection() {
 
       <div className="flex flex-1 items-center px-6 pt-32 pb-12 md:px-8 lg:pt-40 lg:px-12 xl:px-24">
         <motion.div variants={containerVariants} initial="hidden" animate="show" className="max-w-3xl">
-          <h1 className="mb-6 text-5xl leading-[1.05] font-bold tracking-[-0.02em] text-balance text-foreground md:text-6xl lg:text-7xl">
+          <h1 className="mb-6 font-display text-5xl leading-[1.02] font-bold tracking-[-0.025em] text-balance text-foreground md:text-6xl lg:text-7xl">
             {headline.split(" ").map((word, index) => (
               <motion.span key={index} className="inline-block" variants={blurVariants}>
                 {word}&nbsp;
@@ -80,7 +80,7 @@ export default function HeroSection() {
           <ul className="grid gap-5 sm:grid-cols-3 lg:col-span-3 lg:gap-0 lg:divide-x lg:divide-foreground/10">
             {features.map(({ icon: Icon, title, description }) => (
               <li key={title} className="flex items-center gap-4 lg:justify-center lg:px-6">
-                <Icon className="size-5 shrink-0 text-orange-500" aria-hidden />
+                <Icon className="size-5 shrink-0 text-brand-text" aria-hidden />
                 <div>
                   <p className="text-base font-semibold">{title}</p>
                   <p className="text-sm text-muted-foreground">{description}</p>

@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <div className="overflow-x-clip">
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <ContactSection />
         <ContactMapSection />
       </main>

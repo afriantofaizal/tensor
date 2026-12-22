@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 
 import { Button } from "@/src/components/ui/button";
@@ -28,7 +28,7 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
@@ -36,7 +36,8 @@ export function ContactForm() {
     mode: "onTouched",
   });
 
-  const messageLength = watch("message")?.length ?? 0;
+  // useWatch (not watch) keeps the component compatible with the React Compiler
+  const messageLength = useWatch({ control, name: "message" })?.length ?? 0;
 
   const onSubmit = async (values: ContactValues) => {
     if (!FORMSPREE_ID) {
@@ -47,6 +48,7 @@ export function ContactForm() {
     }
 
     const toastId = toast.loading("Sending your message…");
+    const fallback = `email ${contactDetails.email.label}`;
     try {
       const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: "POST",
@@ -59,28 +61,39 @@ export function ContactForm() {
           ...values,
           _subject: `Website enquiry: ${values.subject}`,
         }),
+        // Don't leave the visitor watching a spinner on a stalled connection
+        signal: AbortSignal.timeout(15000),
       });
 
       if (!response.ok) {
         const data = (await response.json().catch(() => null)) as {
           errors?: { message: string }[];
         } | null;
-        throw new Error(
-          data?.errors?.map((e) => e.message).join(", ") ||
-            `Request failed (${response.status})`,
-        );
+        const serverMessage = data?.errors?.map((e) => e.message).join(", ");
+        // The form keeps its values on every failure, so the visitor can retry without retyping
+        const description =
+          response.status === 429
+            ? `Too many messages from this connection. Wait a few minutes and try again, or ${fallback}.`
+            : response.status >= 400 && response.status < 500 && serverMessage
+              ? `${serverMessage}. Correct it and send again.`
+              : `Our form service didn't respond properly (error ${response.status}). Try again shortly, or ${fallback}.`;
+        toast.error("Message not sent", { id: toastId, description });
+        return;
       }
 
       toast.success("Message sent", {
         id: toastId,
-        description: `Thanks, ${values.fullName.split(" ")[0]}. We'll reply to ${values.email}.`,
+        description: `Thanks, ${values.fullName.trim().split(/\s+/)[0]}. We'll reply to ${values.email}.`,
       });
       reset();
     } catch (error) {
       console.error(error);
+      const timedOut = error instanceof DOMException && error.name === "TimeoutError";
       toast.error("Message not sent", {
         id: toastId,
-        description: `Check your connection and try again, or email ${contactDetails.email.label}.`,
+        description: timedOut
+          ? `The request took too long. Check your connection and send again, or ${fallback}.`
+          : `We couldn't reach the form service. Check your connection and try again, or ${fallback}.`,
       });
     }
   };

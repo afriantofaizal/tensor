@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react"
 
-import { GradientHeading } from "@/src/components/ui/section-heading"
+import { SectionHeading } from "@/src/components/ui/section-heading"
 import assets from "@/src/assets/assets"
 import { contactDetails } from "@/src/lib/data/contact"
 
@@ -10,7 +10,7 @@ import { ContactForm } from "./contact-form"
 function DetailItem({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
     <li className="flex gap-4">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-background text-orange-500">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-background text-brand-text">
         <Icon className="size-4.5" aria-hidden />
       </span>
       <div className="flex flex-col gap-1 pt-2">
@@ -38,13 +38,13 @@ export default function ContactSection() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col gap-10 lg:col-span-5">
             <div className="flex flex-col gap-5">
-              <GradientHeading
+              <SectionHeading
                 as="h1"
                 id="contact-heading"
-                className="text-4xl leading-[1.15] tracking-[-1.25px] text-balance md:text-5xl lg:text-6xl"
+                className="text-4xl leading-[1.1] md:text-5xl lg:text-6xl"
               >
                 Talk to our team
-              </GradientHeading>
+              </SectionHeading>
               <p className="max-w-md text-base leading-7 text-muted-foreground md:text-lg">
                 Planning a new system, upgrading an old one or need support? Send us a message and an engineer will
                 get back to you.
@@ -62,12 +62,12 @@ export default function ContactSection() {
                 </address>
               </DetailItem>
               <DetailItem icon={Phone} title="Phone">
-                <a href={contactDetails.phone.href} className="transition-colors hover:text-orange-500">
+                <a href={contactDetails.phone.href} className="transition-colors hover:text-brand-text">
                   {contactDetails.phone.label}
                 </a>
               </DetailItem>
               <DetailItem icon={Mail} title="Email">
-                <a href={contactDetails.email.href} className="break-all transition-colors hover:text-orange-500">
+                <a href={contactDetails.email.href} className="break-all transition-colors hover:text-brand-text">
                   {contactDetails.email.label}
                 </a>
               </DetailItem>
