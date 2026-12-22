@@ -223,8 +223,9 @@ function FieldError({
   }
 
   return (
+    // No role="alert": the input points here with aria-describedby, and focus moves to the first
+    // invalid field on submit, so several alerts firing at once would only talk over each other
     <div
-      role="alert"
       data-slot="field-error"
       className={cn("text-sm font-normal text-destructive", className)}
       {...props}

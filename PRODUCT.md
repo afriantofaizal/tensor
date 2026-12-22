@@ -25,8 +25,8 @@ End-to-end coverage from one vendor: biometric recognition, intelligence/video a
 ## Operating Context
 
 - Visitors evaluate against tender specifications and shortlist criteria; they look for scope, certifications and product capability.
-- Contact happens through the site form, phone or email (cs@tensorsecurityasiapacific.sg).
-- The phone number (+62 21 293 24 729) and the Tangerang, Indonesia address in `src/lib/data/contact.ts` are temporary placeholders. The real office is in Singapore; its address and phone number are still to come. Do not feature the current address or phone as company facts (e.g. in an About facts row or as the reason for "Asia Pacific").
+- Contact happens through the site form or email (cs@tensorsecurityasiapacific.sg).
+- Office: 110 Middle Road, #05-03, Chiat Hong Building, Singapore 188968. There is no public phone number; don't add one.
 
 ## Capabilities and Constraints
 
@@ -46,7 +46,7 @@ End-to-end coverage from one vendor: biometric recognition, intelligence/video a
 ## Evidence on Hand
 
 - Certifications (confirmed valid, may be shown as-is): NQA ISO 9001 and UKAS, Citation ISO 45001, CSCS IT Partner, Constructionline Gold, Made in Britain, SafeContractor, Secured by Design, NSI Gold, Crown Commercial Service Supplier, BSIA, Citation ISO 14001, Cyber Essentials, ESPO, ADS member, Builder's Profile, ECITB, Achilles.
-- Company facts (confirmed by the user): established in 2017; 24/7 support after installation; office in Singapore (address to come).
+- Company facts (confirmed by the user): established in 2017; 24/7 support after installation; office in Singapore.
 - Product imagery: `src/assets` (product_1 to product_13, contact, about video).
 - No client logos, testimonials, case studies or performance statistics exist in the repo. Do not invent them.
 

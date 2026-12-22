@@ -14,7 +14,7 @@ export default function ContactMapSection() {
             href={`https://www.google.com/maps/dir/?api=1&destination=${query}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-b border-brand pb-1 text-sm font-semibold transition-colors hover:text-brand-text"
+            className="relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] border-b border-brand pb-1 text-sm font-semibold transition-colors hover:text-brand-text"
           >
             Get directions
           </a>
@@ -22,7 +22,7 @@ export default function ContactMapSection() {
         <div className="overflow-hidden rounded-2xl border bg-muted">
           {/* Dark mode inverts the map's light tiles so it doesn't glare on the dark page */}
           <iframe
-            title="Map of the Tensor Security Asia Pacific office in Gading Serpong, Tangerang"
+            title="Map of the Tensor Security Asia Pacific office at Chiat Hong Building, Singapore"
             src={`https://www.google.com/maps?q=${query}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

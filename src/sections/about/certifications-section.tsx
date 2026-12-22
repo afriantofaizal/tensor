@@ -79,7 +79,11 @@ export default function CertificationsSection({ variant = "intro", className }: 
   const headingId = `certifications-heading-${variant}`;
 
   return (
-    <section aria-labelledby={headingId} className={cn("px-6 md:px-8 lg:px-12 xl:px-24", className)}>
+    <section
+      id={variant === "detailed" ? "certifications" : undefined}
+      aria-labelledby={headingId}
+      className={cn("scroll-mt-24 px-6 md:px-8 lg:px-12 xl:px-24", className)}
+    >
       <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:gap-14">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <SectionHeading id={headingId} className="text-4xl leading-[1.1] md:text-5xl lg:col-span-7">

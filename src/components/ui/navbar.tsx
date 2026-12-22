@@ -177,6 +177,15 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
     }, [mode])
 
     const floating = mode === "float"
+
+    // Lets page-level sticky elements (e.g. the Solutions area bar) sit below the floating bar while it is shown
+    useEffect(() => {
+      const root = document.documentElement
+      root.dataset.floatingNav = floating && shown ? "shown" : "hidden"
+      return () => {
+        delete root.dataset.floatingNav
+      }
+    }, [floating, shown])
     const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
     // Products sits right after Solutions
@@ -208,7 +217,7 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
           className={cn(
             "mx-auto flex items-center justify-between gap-4",
             floating
-              ? "h-14 max-w-6xl rounded-full border bg-background pr-2 pl-5 shadow-lg shadow-black/5 md:pl-6 dark:shadow-black/40"
+              ? "h-14 max-w-6xl rounded-xl border bg-background px-4 shadow-lg shadow-black/5 md:px-5 dark:shadow-black/40"
               : "h-16 max-w-screen-2xl px-6 md:px-8 lg:px-12 xl:px-24",
           )}
         >

@@ -13,6 +13,8 @@ export interface ProductDetail {
   /** Solution category shown above the title, e.g. "Biometric solutions" */
   solution: string;
   title: string;
+  /** One line for lists: what the system does and where it applies */
+  summary: string;
   description: string;
   image: StaticImageData;
   features: ProductFeature[];
@@ -24,6 +26,8 @@ export const productDetails: ProductDetail[] = [
     slug: "biometric-recognition",
     solution: "Biometric solutions",
     title: "Biometric Recognition and Detection Analysis System",
+    summary:
+      "Identifies people in real time from photos and live video by matching faces against your databases and watch lists, several faces at once.",
     description:
       "An advanced solution that detects and identifies individuals in real time from photos and digital video. It uses the latest facial recognition technology and compares facial features against a comprehensive database to deliver fast, accurate results. It can detect multiple faces at once, integrate directly with video feeds, and identify suspects on important watch lists, such as crime and no-fly databases.",
     image: assets.product_1,
@@ -68,6 +72,8 @@ export const productDetails: ProductDetail[] = [
     slug: "image-enhancement",
     solution: "Intelligence solutions",
     title: "Image Enhancement and Forensic Analysis",
+    summary:
+      "Clarifies and enhances CCTV footage, live streams and images, with lens correction, filters and photogrammetry tools for detailed review.",
     description:
       "Designed to enhance quality, clarify details and analyze video and images in depth with a high level of accuracy. The system runs on purpose-built, optimized hardware with high-performance graphics processing, so analysis is fast, stable and reliable, supporting both day-to-day operations and decision-making.",
     image: assets.product_2,
@@ -118,6 +124,8 @@ export const productDetails: ProductDetail[] = [
     slug: "analytic-video",
     solution: "Intelligence solutions",
     title: "Analytic Video for Real-Time Threat Detection",
+    summary:
+      "Applies deep learning to the cameras you already have: it classifies objects, analyses set areas and summarizes long recordings so footage is searchable.",
     description:
       "Our video analytics platform uses deep learning to make video searchable, actionable and measurable. Built on a blend of computer vision and artificial intelligence (AI), it improves safety, security and operational efficiency by getting far more out of your existing surveillance cameras.",
     image: assets.product_3,
@@ -143,6 +151,8 @@ export const productDetails: ProductDetail[] = [
     slug: "automatic-number-plate-recognition",
     solution: "Surveillance solutions",
     title: "Automatic Number Plate Recognition System",
+    summary:
+      "Reads vehicle number plates in real time using OCR (optical character recognition), logs every entry and exit, and controls vehicle access.",
     description:
       "The Automatic Number Plate Recognition (ANPR) System is a cutting-edge solution designed to enhance security, streamline access control, and improve traffic management. It captures and reads vehicle number plates automatically in real time, so vehicles can be identified and tracked quickly as they enter or leave a designated area.",
     image: assets.product_4,
@@ -168,6 +178,8 @@ export const productDetails: ProductDetail[] = [
     slug: "cctv-surveillance",
     solution: "Surveillance solutions",
     title: "CCTV Surveillance and Video Analytics",
+    summary:
+      "Digital CCTV recording for industrial and commercial sites, from one building to many locations, with motion alerts, video analytics, access control and facial recognition.",
     description:
       "Our digital recording system delivers CCTV for industrial, commercial and residential sites, including large operations across multiple locations. By integrating video monitoring with access control and facial recognition, it improves both security and operational efficiency. The solution is scalable, customizable and meets high standards for health, safety and security monitoring.",
     image: assets.product_5,
@@ -208,6 +220,8 @@ export const productDetails: ProductDetail[] = [
     slug: "cctv-monitoring",
     solution: "Surveillance solutions",
     title: "CCTV Monitoring System with Threat Detection",
+    summary:
+      "Adds real-time face recognition and threat detection to the cameras you already have, from many brands, with an encrypted facial database.",
     // TODO: Figma reused the Analytic Video copy here; this description is written from the features below, confirm with the client
     description:
       "A CCTV monitoring system that adds real-time face recognition and threat detection to your existing cameras. It works with hardware from many brands, keeps a secure facial database and encrypts recorded data, so you can spot known threats quickly without replacing your infrastructure.",
@@ -238,6 +252,8 @@ export const productDetails: ProductDetail[] = [
     slug: "area-movement-tracking",
     solution: "Surveillance solutions",
     title: "Area Movement Tracking System",
+    summary:
+      "Tracks people, devices and assets indoors in real time over Bluetooth Low Energy (BLE) beacons, and flags unusual movement or area access, without extensive wiring.",
     description:
       "The Area Movement Tracking System is a wireless solution that uses Bluetooth Low Energy (BLE) to track people, devices and assets indoors in real time. BLE allows accurate, efficient monitoring without extensive wiring or complex infrastructure. A network of BLE beacons, sensors and receivers exchanges radio signals to track and update the location of each object in real time.",
     image: assets.product_7,
@@ -258,6 +274,8 @@ export const productDetails: ProductDetail[] = [
     slug: "access-control",
     solution: "Biometric solutions",
     title: "Access Control for Enhanced Real-Time Security",
+    summary:
+      "Controls electronic doors, barriers and gates with smart cards or biometrics, including face recognition, and logs every entry.",
     description:
       "The Access Control System gives you full control over the security of your premises by managing electronic doors, barriers and gates precisely. Using authentication methods such as smart cards and biometrics, including facial recognition, it ensures that only authorized people can gain access.",
     image: assets.product_8,
@@ -288,6 +306,8 @@ export const productDetails: ProductDetail[] = [
     slug: "digital-visitor-registration",
     solution: "Intelligence solutions",
     title: "Digital Visitor Registration System",
+    summary:
+      "Replaces paper logbooks: visitors check in with a photo, meetings are scheduled ahead, and every visit is recorded. For offices, institutions, government facilities and events.",
     description:
       "The Digital Visitor Registration System is a modern solution for secure and efficient visitor management. It registers and tracks visitors in real time, speeds up check-in with an easy-to-use interface and replaces manual logbooks. With integrated security systems, automated notifications and digital visitor records, it suits offices, institutions, government facilities and events.",
     image: assets.product_9,
@@ -313,6 +333,8 @@ export const productDetails: ProductDetail[] = [
     slug: "biometric-time-attendance",
     solution: "Biometric solutions",
     title: "Biometric Time and Attendance Systems",
+    summary:
+      "Records staff attendance by fingerprint or face, prevents time fraud, and sends real-time records to payroll and HR systems.",
     description:
       "Biometric Time and Attendance Systems manage employee attendance reliably using biometric identifiers such as fingerprints or facial recognition. The system tracks time accurately, prevents time fraud and updates attendance records in real time. Integrated with payroll and HR systems, it helps organizations improve productivity, strengthen security and simplify workforce management.",
     image: assets.product_10,
@@ -348,6 +370,8 @@ export const productDetails: ProductDetail[] = [
     slug: "inventory-management",
     solution: "Intelligence solutions",
     title: "Inventory Management and Monitoring System",
+    summary:
+      "Tracks stock levels, locations and movements in real time with barcode scanning, reducing stockouts, overstocking and misplaced assets.",
     description:
       "The Inventory Management and Monitoring System helps businesses manage and track their inventory in real time. It automates inventory control for greater accuracy and efficiency. With real-time tracking, businesses can monitor stock levels, locations and movements easily, reducing the risk of stockouts, overstocking and misplaced assets.",
     image: assets.product_11,
@@ -375,6 +399,8 @@ export const productDetails: ProductDetail[] = [
     slug: "fire-disaster-alert",
     solution: "Surveillance solutions",
     title: "Fire Disaster Alert System",
+    summary:
+      "Detects fire and other emergencies with smoke and heat sensors, and sends alerts the moment they occur.",
     description:
       "The Fire Disaster Alert System improves fire safety and disaster management through real-time monitoring, immediate detection and instant alerts. Using fire detection technologies, including smoke and heat sensors, it identifies fire hazards and other emergencies as soon as they occur.",
     image: assets.product_12,
@@ -400,6 +426,8 @@ export const productDetails: ProductDetail[] = [
     slug: "eo-ir-multi-sensor-observation",
     solution: "EO/IR solutions",
     title: "EO/IR Multi-Sensor Observation System",
+    summary:
+      "Pairs electro-optical (visible) and infrared thermal cameras so operators can watch perimeters day and night, including in low light, from one interface.",
     // TODO: Figma marks this copy as a sample; confirm the final product copy with the client
     description:
       "A dual-sensor observation system combining electro-optical imaging and infrared thermal sensing for day and night situational awareness. Operators can switch between visible and thermal views to monitor perimeters, assess activity in low light, and support surveillance and reconnaissance from a unified interface.",
@@ -432,9 +460,3 @@ export const getRelatedProducts = (product: ProductDetail) =>
   productDetails.filter(
     (p) => p.solution === product.solution && p.slug !== product.slug,
   );
-
-/** First sentence of a product description, for short summaries in lists and metadata */
-export const summarize = (product: ProductDetail) => {
-  const [first] = product.description.split(/(?<=\.)\s/);
-  return first;
-};

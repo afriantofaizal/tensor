@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { ThemeProvider } from "next-themes"
-import { Toaster } from "@/src/components/ui/sonner"
 
 import { MotionProvider } from "@/src/components/motion-provider"
 import "@/src/styles/globals.css"
@@ -53,7 +52,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Toaster richColors position="top-center" />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
