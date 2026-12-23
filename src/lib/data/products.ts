@@ -20,7 +20,7 @@ export const products: ProductGroup[] = [
       { title: "Analytic Video for Real-Time Threat Detection", href: "/products/analytic-video" },
       { title: "Automatic Number Plate Recognition System", href: "/products/automatic-number-plate-recognition" },
       { title: "CCTV Surveillance and Video Analytics", href: "/products/cctv-surveillance" },
-      { title: "EO/IR Multi-Sensor Observation Systems", href: "/products/eo-ir-multi-sensor-observation" },
+      { title: "EO/IR Multi-Sensor Observation System", href: "/products/eo-ir-multi-sensor-observation" },
     ],
   },
   {

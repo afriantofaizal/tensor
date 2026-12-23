@@ -100,3 +100,9 @@ export const requirementLinks: RequirementLink[] = [
   { label: "Detect fire and smoke", href: "/products/fire-disaster-alert" },
   { label: "Track stock", href: "/products/inventory-management" },
 ]
+
+/** The solution area a product belongs to, from its label such as "Biometric solutions" */
+export const solutionForLabel = (label: string) => solutions.find((solution) => `${solution.name} solutions` === label)
+
+/** Contact form link that names the product, so the enquiry arrives with its context */
+export const enquiryHref = (slug: string) => `/contact?product=${encodeURIComponent(slug)}`

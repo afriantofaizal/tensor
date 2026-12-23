@@ -70,7 +70,7 @@ const HamburgerIcon = ({ className, ...props }: React.SVGAttributes<SVGElement>)
 const productCount = products.reduce((sum, group) => sum + group.items.length, 0)
 
 // Desktop "Products" dropdown panel: one column per product group plus a card linking to Solutions
-const ProductsPanel = () => (
+const ProductsPanel = ({ pathname }: { pathname: string }) => (
   <div className="grid w-[min(72rem,calc(100vw-4rem))] grid-cols-[2fr_2fr_1fr] gap-4 p-4">
     {products.map(({ group, icon: Icon, items }) => (
       <div key={group} className="text-sm">
@@ -82,7 +82,9 @@ const ProductsPanel = () => (
           {items.map(({ title, href }) => (
             <li key={href}>
               <NavigationMenuLink asChild className="p-0 text-muted-foreground duration-150 hover:text-foreground">
-                <Link href={href}>{title}</Link>
+                <Link href={href} aria-current={pathname === href ? "page" : undefined} className="aria-[current=page]:text-foreground">
+                  {title}
+                </Link>
               </NavigationMenuLink>
             </li>
           ))}
@@ -236,7 +238,7 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                     Products
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ProductsPanel />
+                    <ProductsPanel pathname={pathname} />
                   </NavigationMenuContent>
                 </NavigationMenuItem>
                 {trailingLinks.map(renderDesktopLink)}

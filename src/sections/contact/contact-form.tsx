@@ -45,7 +45,7 @@ function mailtoFor(values: ContactValues) {
 }
 
 /** Card content for the contact page: the form, then an inline confirmation in the same place */
-export function ContactForm() {
+export function ContactForm({ productTitles = {} }: { productTitles?: Record<string, string> }) {
   const [status, setStatus] = useState<Status>({ kind: "editing" });
   const [copied, setCopied] = useState(false);
   const sentHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -58,6 +58,7 @@ export function ContactForm() {
     reset,
     control,
     getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
@@ -71,6 +72,16 @@ export function ContactForm() {
   // useWatch (not watch) keeps the component compatible with the React Compiler
   const messageLength = useWatch({ control, name: "message" })?.length ?? 0;
   const topic = useWatch({ control, name: "topic" });
+
+  // Arriving from a product page (/contact?product=slug): name the product so nobody has to retype it.
+  // Read after hydration, so the page itself stays static.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("product");
+    const title = slug ? productTitles[slug] : undefined;
+    if (!title) return;
+    setValue("topic", "project");
+    setValue("subject", `Enquiry about ${title}`);
+  }, [productTitles, setValue]);
 
   // Move focus with the view, so keyboard and screen reader users land on what changed
   useEffect(() => {

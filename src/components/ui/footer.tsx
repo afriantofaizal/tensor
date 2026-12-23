@@ -3,6 +3,7 @@ import Link from "next/link"
 
 import assets from "@/src/assets/assets"
 import grid from "@/src/assets/decor/grid.svg"
+import { FooterProductLink } from "@/src/components/ui/footer-product-link"
 import { ThemeToggle } from "@/src/components/ui/theme-toggle"
 import { products } from "@/src/lib/data/products"
 
@@ -49,12 +50,7 @@ export function Footer() {
                     <ul className="flex flex-col gap-2">
                       {items.map(({ title, href }) => (
                         <li key={href}>
-                          <Link
-                            href={href}
-                            className="block py-1 text-sm leading-5 text-muted-foreground transition-colors duration-150 hover:text-brand-text focus-visible:text-brand-text"
-                          >
-                            {title}
-                          </Link>
+                          <FooterProductLink href={href}>{title}</FooterProductLink>
                         </li>
                       ))}
                     </ul>

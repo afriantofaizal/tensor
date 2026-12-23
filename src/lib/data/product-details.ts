@@ -58,7 +58,7 @@ export const productDetails: ProductDetail[] = [
         description: "Quickly identify potential threats",
       },
       {
-        title: "Organized Surveillance",
+        title: "Covert Surveillance",
         description: "Covert monitoring in sensitive environments",
       },
       {

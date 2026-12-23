@@ -5,11 +5,15 @@ import { Mail, MapPin, type LucideIcon } from "lucide-react"
 import { SectionHeading } from "@/src/components/ui/section-heading"
 import assets from "@/src/assets/assets"
 import { contactDetails } from "@/src/lib/data/contact"
+import { productDetails } from "@/src/lib/data/product-details"
 import { certificationCount } from "@/src/sections/about/certifications-section"
 
 import { ContactForm } from "./contact-form"
 
 /** Confirmed company facts only (PRODUCT.md): no figures beyond these */
+/** Only slug and title reach the client, for prefilling an enquiry that came from a product page */
+const productTitles = Object.fromEntries(productDetails.map(({ slug, title }) => [slug, title]))
+
 const credentials = [
   { term: "Established", value: "2017" },
   { term: "Support after installation", value: "24/7" },
@@ -83,7 +87,7 @@ export default function ContactSection() {
 
           <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 xl:col-span-5 xl:col-start-8">
             <div className="rounded-2xl border bg-card p-6 shadow-2xl shadow-black/5 md:p-10 dark:shadow-black/40">
-              <ContactForm />
+              <ContactForm productTitles={productTitles} />
             </div>
           </div>
 

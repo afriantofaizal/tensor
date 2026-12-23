@@ -5,6 +5,7 @@ import { Footer } from "@/src/components/ui/footer"
 import { Navbar } from "@/src/components/ui/navbar"
 import { getProductBySlug, productDetails } from "@/src/lib/data/product-details"
 import CtaSection from "@/src/sections/home/cta-section"
+import ProductDeliverySection from "@/src/sections/products/product-delivery-section"
 import ProductFeaturesSection from "@/src/sections/products/product-features-section"
 import ProductHeroSection from "@/src/sections/products/product-hero-section"
 import ProductMediaSection from "@/src/sections/products/product-media-section"
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {}
   return {
     title: `${product.title} | Tensor Security Asia Pacific`,
-    description: product.description.split(". ")[0] + ".",
+    description: product.summary,
   }
 }
 
@@ -40,7 +41,8 @@ export default async function ProductPage({ params }: Props) {
         <ProductMediaSection product={product} />
         <ProductFeaturesSection product={product} />
         <RelatedProductsSection product={product} />
-        <CtaSection />
+        <ProductDeliverySection />
+        <CtaSection product={{ slug: product.slug, title: product.title }} />
       </main>
       <Footer />
     </div>
